@@ -8,10 +8,8 @@ import { expandRegions } from './mdx-region-loader.mjs';
  * The agent surface of the docs site: one `.md` file beside every page, holding
  * the page's own markdown with its code fences filled in.
  *
- * `docs/specs/2026-09-25-documentation-standard.md` § 10 states the surface and
- * why it is this and why it is no `llms.txt`. The measurement it cites is that
- * 97% of published `llms.txt` files were never requested, so nothing here emits
- * one.
+ * `docs/specs/2026-09-25-documentation-standard.md` § 10 states the surface.
+ * `apps/docs/tools/llms.mjs` indexes these files in `llms.txt`.
  *
  * **The generation order is the whole point.** A `file=… region=…` fence has no
  * body in `apps/docs/content`; `mdx-region-loader.mjs` fills it during

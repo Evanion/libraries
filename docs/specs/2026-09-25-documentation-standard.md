@@ -714,8 +714,10 @@ alone reads the same on another package's page: `## Errors`, `## Validation`,
 chunk, and a section whose two lines do not say which package it is about fails.
 
 The agent surface is a `.md` sibling per page, generated after region inlining so
-its fences are not empty. `llms.txt` is not published, and the old standard's
-§ 5a carries the traffic measurement that decided it.
+its fences are not empty. `llms.txt` indexes those siblings for the pages the
+sitemap lists, and it, the siblings and every HTML page carry the Context7 Ask
+search endpoint. The owner's ruling of 2026-12-17 added both; the old
+standard's § 5a carries the traffic measurement that had left `llms.txt` out.
 `tools/repo-checks/src/doc-md-siblings.test.ts` asserts that no fence naming a
 region reaches a sibling empty.
 
@@ -1092,8 +1094,6 @@ and a new rubric repeats.
 meta-prompt's constraint as binding on install and configuration rather than on
 code, and G12 checks the install half. A guard on "no configuration block" would
 need to know what a configuration block is, which is a reading.
-
-**`llms.txt`.** Carried from the old standard, on its traffic measurement.
 
 ## The evidence, and what it does not cover
 

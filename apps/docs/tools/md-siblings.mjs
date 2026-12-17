@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 
 import { mdSiblings } from '@evanion/doc-examples/md-siblings';
 
+import { ASK_SECTION } from './ask.mjs';
 import { DOCS } from './docs-path.mjs';
 
 /**
@@ -21,6 +22,10 @@ import { DOCS } from './docs-path.mjs';
  * exported HTML and ignores these.
  *
  * The module it calls carries the ordering constraint.
+ *
+ * Every sibling opens with the Context7 Ask section from `ask.mjs`, above the
+ * page's own title, so an agent that lands on one page learns it can search
+ * the rest.
  */
 
 const app = join(import.meta.dirname, '..');
@@ -31,7 +36,7 @@ const siblings = mdSiblings(join(app, 'content'), join(app, '../..'));
 for (const [route, markdown] of siblings) {
   const path = join(out, DOCS, route);
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, markdown);
+  writeFileSync(path, ASK_SECTION + markdown);
 }
 
 console.log(`wrote ${siblings.size} .md siblings to apps/docs/out${DOCS}`);

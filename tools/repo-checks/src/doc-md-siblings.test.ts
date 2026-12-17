@@ -113,11 +113,11 @@ describe('the .md siblings', () => {
     expect(api).not.toMatch(/\]\(\.{1,2}\//);
   });
 
-  it('serves no llms.txt', () => {
-    // § 10 rejects the file on measurement: 97% of the ~38,000 published across
-    // Ahrefs' May 2026 crawl were never requested, and Google states it ignores
-    // them. The siblings are the surface, and a second document to keep current
-    // is the cost this avoids paying.
+  it('keeps llms.txt generated', () => {
+    // `apps/docs/tools/llms.mjs` writes llms.txt into the export from the
+    // siblings and the sitemap's pages. A copy in the sources would be a second
+    // document to keep current, and Next would serve it from `public/` over the
+    // generated one.
     expect(
       [...siblings.keys()].filter((route) => route.endsWith('llms.txt')),
     ).toEqual([]);
