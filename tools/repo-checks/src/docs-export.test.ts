@@ -199,13 +199,17 @@ describe.runIf(required)('the static export', () => {
     );
     const sections = servedSections();
 
+    // Pagefind stores each filter value once, and two sections can each serve a
+    // line with the same segment.
     expect(filters.get('version')).toEqual(
       [
-        'current',
-        'next',
-        ...Object.values(sections).flatMap((section) =>
-          section.lines.map((line) => line.segment as string),
-        ),
+        ...new Set([
+          'current',
+          'next',
+          ...Object.values(sections).flatMap((section) =>
+            section.lines.map((line) => line.segment as string),
+          ),
+        ]),
       ].sort(),
     );
     expect(filters.get('pkg')).toEqual(
