@@ -5,6 +5,7 @@ import 'nextra-theme-docs/style.css';
 import './global.css';
 import { PropsWithChildren } from 'react';
 import { baizeBackground, baizeColor } from './baize-theme';
+import { ASK_NOTE, ASK_SITE_KEY, PAGE_INDEX_NOTE } from '../tools/ask.mjs';
 
 /**
  * The two families `@evanion/baize-ui` names and does not ship, self-hosted: the
@@ -31,6 +32,8 @@ export const metadata = {
   },
   description: 'Documentation for the Evanion open source libraries.',
   metadataBase: new URL('https://libs.evanion.com'),
+  // Context7 checks this tag on every page to verify the site for Ask.
+  other: { 'context7-site-verification': ASK_SITE_KEY },
 };
 
 /**
@@ -103,6 +106,18 @@ export default function RootLayout({ children }: PropsWithChildren) {
         <link rel="stylesheet" href="/code-classes.css" />
       </Head>
       <body>
+        {/* The Ask endpoint for an agent that reads the page as text. Context7
+            checks for it alongside the verification tag; `aria-hidden` and the
+            class keep it from people and screen readers. */}
+        <blockquote
+          data-context7-ask="true"
+          aria-hidden="true"
+          className="baize-visually-hidden"
+        >
+          <h2>Search</h2>
+          <p>{PAGE_INDEX_NOTE}</p>
+          <p>{ASK_NOTE}</p>
+        </blockquote>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
