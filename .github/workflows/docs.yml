@@ -91,7 +91,7 @@ jobs:
       - name: Check deploy artefacts
         working-directory: apps/docs/out
         run: |
-          for f in .nojekyll CNAME index.html _pagefind/pagefind.js docs/urn/getting-started.md docs/next/urn/getting-started.md docs/testing/index.html urn/index.html sitemap.xml robots.txt; do
+          for f in .nojekyll CNAME index.html _pagefind/pagefind.js docs/urn/getting-started.md docs/next/urn/getting-started.md docs/testing/index.html urn/index.html sitemap.xml robots.txt llms.txt; do
             [ -e "$f" ] || { echo "missing from export: $f" >&2; exit 1; }
           done
           [ -n "$(ls -A _pagefind/filter 2>/dev/null)" ] || { echo "Pagefind indexed no search filters" >&2; exit 1; }
