@@ -1,0 +1,10 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Evanion libraries",
+  "description": "TypeScript libraries published under the @evanion npm scope, each installed on its own. Every package has a README and a documentation section with guides and API reference.",
+  "folders": ["apps/docs/content/next", "libs"],
+  "excludeFolders": ["node_modules", "graphify-out", "dist", "coverage"],
+  "rules": [
+    "Install and import each package from its own @evanion/<name> entry point."
+  ]
+}
