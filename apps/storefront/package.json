@@ -11,6 +11,6 @@
     "@evanion/feature": "*",
     "@evanion/urn": "*",
     "astro": "^7.3.8",
-    "cookie": "^2.0.1"
+    "cookie": "^2.0.2"
   }
 }
